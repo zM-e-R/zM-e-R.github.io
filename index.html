@@ -1,37 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MeR</title>
-    <style>
-        body {
-            margin: 0;
-            background: #080808;
-            color: white;
-            height: 100vh;
-            display: grid;
-            place-items: center;
-            text-align: center;
-        }
-        h1 {
-            font-size: 90px;
-            font-weight: normal;
-            letter-spacing: 10px;
-            text-shadow: 0 0 30px #ffffff40;
-        }
-        p {
-            color: #666;
-            font: 12px Arial;
-            letter-spacing: 5px;
-        }
-    </style>
-</head>
-<body>
-    <main>
-        <h1>ℳℰℛ</h1>
-        <p>PERSONAL SPACE</p>
-    </main>
-</body>
-</html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MeR | Developer Toolbox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09090b;color:#eee;font:15px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:48px 20px}header{text-align:center;margin-bottom:40px}h1{font:normal 72px Georgia;margin:0;letter-spacing:12px}p{color:#aaa;line-height:1.6}header p{letter-spacing:2px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}section{background:#141416;border:1px solid #303036;border-radius:15px;padding:22px}h2{font-size:19px;margin:0}textarea,input{width:100%;background:#09090b;color:#eee;border:1px solid #444;border-radius:8px;padding:12px;font:14px monospace;margin:8px 0}textarea{min-height:115px;resize:vertical}button{background:#eee;color:#111;border:0;border-radius:7px;padding:10px 15px;cursor:pointer;margin:4px 4px 4px 0;font-weight:600}button:hover{background:#bbb}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid white}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#09090b;padding:12px;border-radius:8px;min-height:45px;color:#ddd}footer{text-align:center;color:#888;margin-top:35px;font-size:12px}#swatch{height:30px;border:1px solid #444;border-radius:6px}
+</style></head><body><main><header><h1>ℳℰℛ</h1><p>DEVELOPER TOOLBOX</p><p>Small, free utilities for everyday development. All input stays in your browser.</p></header><div class="grid">
+<section><h2>JSON formatter</h2><p>Validate, format or minify JSON data.</p><textarea id="json" aria-label="JSON input" placeholder='{"hello":"world"}'></textarea><button onclick="formatJSON(2)">Format</button><button onclick="formatJSON(0)">Minify</button><button onclick="copy('jo')">Copy result</button><pre id="jo" aria-live="polite"></pre></section>
+<section><h2>Base64 converter</h2><p>Encode and decode UTF-8 text. Base64 is not encryption.</p><textarea id="b64" aria-label="Base64 input" placeholder="Enter text or Base64"></textarea><button onclick="base64(false)">Encode</button><button onclick="base64(true)">Decode</button><button onclick="copy('bo')">Copy result</button><pre id="bo" aria-live="polite"></pre></section>
+<section><h2>Color converter</h2><p>Convert hexadecimal colors into RGB values.</p><input id="hex" aria-label="Hex color" value="#E32636"><button onclick="color()">Convert</button><button onclick="copy('co')">Copy result</button><pre id="co" aria-live="polite"></pre><div id="swatch"></div></section>
+<section><h2>UUID generator</h2><p>Generate a random version 4 identifier for testing or development.</p><button onclick="uuid()">Generate UUID</button><button onclick="copy('uo')">Copy result</button><pre id="uo" aria-live="polite"></pre></section>
+</div><footer>MeR · Free, non-commercial browser utilities <span id="notice" role="status"></span></footer></main>
+<script>
+const el=id=>document.getElementById(id);const put=(id,v)=>el(id).textContent=v;
+function formatJSON(n){try{put('jo',JSON.stringify(JSON.parse(el('json').value),null,n))}catch(e){put('jo','Invalid JSON: '+e.message)}}
+function base64(decode){try{const s=el('b64').value;if(decode){put('bo',new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))))}else{let binary='';for(const byte of new TextEncoder().encode(s))binary+=String.fromCharCode(byte);put('bo',btoa(binary))}}catch(e){put('bo','Invalid input: '+e.message)}}
+function color(){let h=el('hex').value.trim().replace(/^#/,'');if(/^[0-9a-f]{3}$/i.test(h))h=h.split('').map(c=>c+c).join('');if(!/^[0-9a-f]{6}$/i.test(h)){put('co','Enter a 3- or 6-digit hexadecimal color.');el('swatch').style.background='transparent';return}let rgb=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));put('co','rgb('+rgb.join(', ')+')');el('swatch').style.background='#'+h}
+function uuid(){if(crypto.randomUUID){put('uo',crypto.randomUUID());return}const a=crypto.getRandomValues(new Uint8Array(16));a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;const h=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');put('uo',[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-'))}
+async function copy(id){try{await navigator.clipboard.writeText(el(id).textContent);put('notice',' · Copied')}catch(e){put('notice',' · Select and copy the result manually')}}color();uuid();
+</script></body></html>
