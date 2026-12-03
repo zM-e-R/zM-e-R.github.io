@@ -1,0 +1,1 @@
+self.onmessage=({data:{s,p}})=>{try{const r=new RegExp(p,'g');const result=[];for(const m of s.matchAll(r)){result.push({match:m[0],index:m.index,groups:m.slice(1)});if(result.length>=1000)break}self.postMessage({result})}catch(e){self.postMessage({error:e.message})}};
